@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cyber-dark text-slate-200 font-sans antialiased;
+    background-image: 
+      linear-gradient(rgba(0,212,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-cyber-darker; }
+  ::-webkit-scrollbar-thumb { @apply bg-cyber-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-cyber-blue/40; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-cyber-card/80 backdrop-blur-sm border border-cyber-border rounded-xl;
+  }
+
+  .neon-border-blue {
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.1), inset 0 0 15px rgba(0, 212, 255, 0.02);
+  }
+
+  .neon-border-orange {
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.1), inset 0 0 15px rgba(255, 107, 0, 0.02);
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-cyber-blue text-cyber-darker font-semibold rounded-lg
+           hover:bg-cyber-blue/90 transition-all duration-200 
+           shadow-neon-blue hover:shadow-neon-blue active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-transparent border border-cyber-blue text-cyber-blue font-semibold rounded-lg
+           hover:bg-cyber-blue/10 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-orange {
+    @apply px-6 py-2.5 bg-cyber-orange text-white font-semibold rounded-lg
+           hover:bg-cyber-orange/90 transition-all duration-200
+           shadow-neon-orange hover:shadow-neon-orange active:scale-95;
+  }
+
+  .input-cyber {
+    @apply w-full bg-cyber-darker border border-cyber-border rounded-lg px-4 py-3
+           text-slate-200 placeholder-slate-500 outline-none
+           focus:border-cyber-blue focus:ring-1 focus:ring-cyber-blue/30
+           transition-all duration-200;
+  }
+
+  .stat-card {
+    @apply glass-card p-5 hover:border-cyber-blue/30 transition-all duration-300 cursor-default;
+  }
+
+  .skill-bar {
+    @apply h-2 bg-cyber-border rounded-full overflow-hidden;
+  }
+
+  .skill-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+  }
+
+  .badge-locked {
+    @apply bg-slate-800 border border-slate-600 text-slate-400;
+  }
+
+  .badge-awarded {
+    @apply bg-cyber-orange/20 border border-cyber-orange/50 text-cyber-orange;
+  }
+
+  .xp-pill {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono
+           bg-cyber-blue/10 border border-cyber-blue/30 text-cyber-blue;
+  }
+
+  .difficulty-beginner { @apply text-cyber-green bg-cyber-green/10 border-cyber-green/30; }
+  .difficulty-intermediate { @apply text-cyber-blue bg-cyber-blue/10 border-cyber-blue/30; }
+  .difficulty-advanced { @apply text-cyber-orange bg-cyber-orange/10 border-cyber-orange/30; }
+  .difficulty-expert { @apply text-cyber-red bg-cyber-red/10 border-cyber-red/30; }
+
+  .status-assigned { @apply text-slate-400 bg-slate-800/50 border-slate-600; }
+  .status-in_progress { @apply text-cyber-blue bg-cyber-blue/10 border-cyber-blue/30; }
+  .status-completed { @apply text-cyber-green bg-cyber-green/10 border-cyber-green/30; }
+  .status-overdue { @apply text-cyber-red bg-cyber-red/10 border-cyber-red/30; }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-slate-200 flex items-center gap-2;
+  }
+}
+
+@layer utilities {
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #00d4ff, #0099bb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-orange {
+    background: linear-gradient(135deg, #ff6b00, #ff9500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-glow-blue {
+    animation: glowBlue 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowBlue {
+    from { box-shadow: 0 0 5px rgba(0,212,255,0.2); }
+    to { box-shadow: 0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.2); }
+  }
+}

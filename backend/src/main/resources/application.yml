@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: tradementor-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tradementor
+    username: postgres
+    password: "123"
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_schema: public
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # mail disabled - no SMTP configured
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=3600s
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8081}
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/plain
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# JWT Configuration
+jwt:
+  secret: TradeMentorAISecretKey2024VeryLongAndSecureKeyForProductionUse
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+# OpenAI Configuration
+openai:
+  api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+  model: ${OPENAI_MODEL:gpt-4o-mini}
+  max-tokens: 1000
+  temperature: 0.7
+  base-url: https://api.openai.com/v1
+
+# App Configuration
+app:
+  frontend-url: http://localhost:5173
+  email-verification-required: false
+  rate-limit:
+    requests-per-minute: 60
+    ai-requests-per-hour: 20
+
+# Razorpay Configuration
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:rzp_test_YourKeyHere}
+  key-secret: ${RAZORPAY_KEY_SECRET:YourSecretHere}
+  currency: INR
+  certification-price: 49900  # ₹499 in paise
+logging:
+  level:
+    com.tradementor: DEBUG
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
